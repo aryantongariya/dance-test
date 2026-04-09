@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/dance-test/static/css/main.4359a07c.css",
+    "main.js": "/dance-test/static/js/main.f1e57b95.js",
+    "index.html": "/dance-test/index.html",
+    "main.4359a07c.css.map": "/dance-test/static/css/main.4359a07c.css.map",
+    "main.f1e57b95.js.map": "/dance-test/static/js/main.f1e57b95.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4359a07c.css",
+    "static/js/main.f1e57b95.js"
+  ]
+}

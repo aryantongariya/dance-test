@@ -1,7 +1,6 @@
 // src/App.js
-import React, { useState, useEffect,  } from "react";
+import React, { useState, useEffect } from "react";
 // import QRCode from "react-qr-code";
-// import banner from './logo.jpg'
 import "./App.css";
 
 export default function App() {
@@ -17,7 +16,6 @@ export default function App() {
   });
   
   const [currentStudent, setCurrentStudent] = useState(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [showEvaluation, setShowEvaluation] = useState(false);
   const [showAddForm, setShowAddForm] = useState(true);
   const [scores, setScores] = useState({
@@ -158,7 +156,6 @@ export default function App() {
     }
     
     const firstPendingIndex = students.findIndex(s => s.status === "pending");
-    setCurrentIndex(firstPendingIndex);
     setCurrentStudent(students[firstPendingIndex]);
     setShowEvaluation(true);
     setShowAddForm(false);
@@ -211,16 +208,11 @@ export default function App() {
     setStudents(updatedStudents);
     setEvaluatedStudents([...evaluatedStudents, evaluatedStudent]);
     
-    // Send WhatsApp message
-    // const message = generateWhatsAppMessage(currentStudent, totalScore, gradeInfo);
-    // window.open(`https://wa.me/918587906794?text=${encodeURIComponent(message)}`, "_blank");
-    
-    // alert(`✅ ${currentStudent.studentName} evaluated!\nScore: ${totalScore}/100\nGrade: ${gradeInfo.grade}`);
+    alert(`✅ ${currentStudent.studentName} evaluated!\nScore: ${totalScore}/100\nGrade: ${gradeInfo.grade}`);
     
     // Move to next pending student
     const nextPendingIndex = updatedStudents.findIndex(s => s.status === "pending");
     if (nextPendingIndex !== -1) {
-      setCurrentIndex(nextPendingIndex);
       setCurrentStudent(updatedStudents[nextPendingIndex]);
       // Reset scores
       setScores({
@@ -242,45 +234,11 @@ export default function App() {
     }
   };
 
-  const generateWhatsAppMessage = (student, totalScore, gradeInfo) => {
-    const stylesText = student.danceStyle.join(", ");
-    const batchText = student.batch.join(", ");
-    const levelData = testLevels.find(l => l.value === student.level);
-    
-    return `🩰 *DANCE TEST RESULTS* 🩰
-━━━━━━━━━━━━━━━━━━━━━━
-*STUDENT:* ${student.studentName}
-*AGE:* ${student.age} years
-*BATCH TIMINGS:* ${batchText}
-*DANCE STYLE:* ${stylesText}
-*LEVEL:* ${levelData?.label || student.level}
-
-━━━━━━━━━━━━━━━━━━━━━━
-*SCORES:*
-${scoringCriteria.map(c => `${c.icon} ${c.name}: ${scores[c.key]}/${c.maxScore}`).join('\n')}
-
-━━━━━━━━━━━━━━━━━━━━━━
-*TOTAL:* ${totalScore}/100
-*GRADE:* ${gradeInfo.grade} ${gradeInfo.icon}
-*REMARK:* ${gradeInfo.remark}
-
-━━━━━━━━━━━━━━━━━━━━━━
-🏆 *A One Natraj Academy* 🏆`;
-  };
-
   const deleteStudent = (id) => {
     const student = students.find(s => s.id === id);
     if (window.confirm(`Remove ${student?.studentName} from queue?`)) {
       const updatedStudents = students.filter(s => s.id !== id);
       setStudents(updatedStudents);
-    }
-  };
-
-  const deleteEvaluatedStudent = (id) => {
-    const student = evaluatedStudents.find(s => s.id === id);
-    if (window.confirm(`Remove ${student?.studentName} from records?`)) {
-      const updatedEvaluated = evaluatedStudents.filter(s => s.id !== id);
-      setEvaluatedStudents(updatedEvaluated);
     }
   };
 
@@ -318,16 +276,15 @@ ${scoringCriteria.map(c => `${c.icon} ${c.name}: ${scores[c.key]}/${c.maxScore}`
   };
 
   const downloadCertificate = (student) => {
-    alert(`📸 Certificate for ${student.studentName} will be available in the next update.`);
+    alert(`📸 Certificate for ${student.studentName} will be available soon.`);
   };
 
   return (
     <div className="app-wrapper">
       <nav className="glass-nav">
         <div className="nav-brand">
-          {/* <span className="brand-icon">🩰<img src={banner} alt="" /></span> */}
-          <span className="brand-text">A ONE NATRAJ ACADEMY</span>
-          
+          <span className="brand-icon">🩰</span>
+          <span className="brand-text">Dance Evaluation System</span>
         </div>
         <div className="nav-stats">
           <span className="stat-badge">📋 Pending: {students.filter(s => s.status === "pending").length}</span>
